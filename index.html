@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Revista do Bairro | Guia Local</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #ffffff;
+            background: linear-gradient(135deg, #0a0f2a, #1a1a3e, #2d1b3a, #1e2a3a, #0f2a1f);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 50% 50%; }
+            50% { background-position: 100% 50%; }
+            75% { background-position: 50% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Efeito vidro jatiado escuro */
+        .glass {
+            background: rgba(15, 20, 35, 0.45);
+            backdrop-filter: blur(14px);
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        /* cabeçalho principal (substitui o banner antigo) */
+        .hero-header {
+            text-align: center;
+            padding: 50px 20px;
+            margin: 20px 0 30px;
+            background: rgba(10, 20, 35, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 48px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .hero-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #ffecb3;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+        .hero-header p {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            color: #ffdd99;
+            margin-top: 8px;
+        }
+
+        /* cabeçalho com vidro (redes sociais) */
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            background: rgba(10, 15, 30, 0.5);
+            backdrop-filter: blur(14px);
+            border-radius: 0 0 40px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-top: none;
+        }
+
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .logo-icon i { font-size: 2.8rem; color: #ffd966; text-shadow: 0 0 10px rgba(255, 200, 100, 0.3); }
+        .logo-text h1 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: #ffecb3; }
+        .logo-text p { font-size: 0.7rem; letter-spacing: 2px; color: #ffd699; }
+
+        .social-contacts {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(4px);
+            padding: 8px 20px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .social-contacts a { color: #ffd966; font-size: 1.5rem; transition: 0.2s; }
+        .social-contacts a:hover { transform: scale(1.1); color: #ffec80; }
+        .contact-text { font-size: 0.85rem; font-weight: 500; display: flex; gap: 6px; color: #ffecb3; }
+
+        /* CARROSSEL COM LOGO, DATA, E BOTÃO LOJA */
+        .carousel-container {
+            margin: 20px 0 30px;
+            overflow: hidden;
+            position: relative;
+            border-radius: 36px;
+            background: rgba(10, 15, 30, 0.45);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+        .carousel-slide { display: flex; transition: transform 0.4s ease-in-out; }
+        .promo-card {
+            min-width: 100%;
+            background: rgba(20, 30, 50, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 35px 40px;
+            border-radius: 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 20px;
+            border: 1px solid rgba(255, 200, 100, 0.3);
+        }
+        .promo-logo {
+            max-width: 140px;
+            max-height: 100px;
+            object-fit: contain;
+            background: transparent;
+            border-radius: 20px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+        .promo-text h3 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; color: #ffd966; }
+        .promo-text p { font-size: 1.1rem; color: #f0e6d0; margin-bottom: 8px; }
+        .promo-expiry { font-size: 0.85rem; background: rgba(0,0,0,0.5); display: inline-block; padding: 4px 12px; border-radius: 60px; margin-top: 8px; }
+        .promo-store-btn {
+            background: #ff7b2c;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .promo-store-btn:hover { background: #e55a00; transform: scale(1.02); }
+        .carousel-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+            color: #ffd966; border: 1px solid rgba(255,200,100,0.5);
+            width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+            font-size: 1.3rem; transition: 0.2s; z-index: 2;
+        }
+        .carousel-btn:hover { background: rgba(0,0,0,0.8); color: #ffec80; }
+        .prev { left: 15px; }
+        .next { right: 15px; }
+        .dots { text-align: center; padding: 14px; background: rgba(10, 15, 30, 0.5); backdrop-filter: blur(4px); }
+        .dot { display: inline-block; width: 10px; height: 10px; margin: 0 6px; background: #888; border-radius: 50%; cursor: pointer; }
+        .dot.active { background: #ffd966; width: 24px; border-radius: 10px; }
+
+        /* categorias */
+        .categories-bar {
+            display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 24px;
+            padding-bottom: 16px;
+        }
+        .cat-btn {
+            background: rgba(20, 30, 50, 0.6);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 200, 100, 0.4);
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #ffdd99;
+        }
+        .cat-btn.active, .cat-btn:hover {
+            background: rgba(255, 200, 100, 0.3);
+            color: white;
+            border-color: #ffd966;
+        }
+
+        /* cards lojas */
+        .stores-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 28px;
+            margin-bottom: 50px;
+        }
+        .store-card {
+            background: rgba(15, 25, 45, 0.55);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+        .store-card:hover { transform: translateY(-8px); background: rgba(20, 35, 55, 0.7); border-color: rgba(255, 200, 100, 0.3); }
+        .highlight-store {
+            border: 2px solid #ffd966;
+            box-shadow: 0 0 20px rgba(255, 200, 100, 0.5);
+            animation: pulse 1s ease;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+        .card-img {
+            height: 160px;
+            background: rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card-img img { width: 100%; height: 100%; object-fit: contain; background: transparent; }
+        .card-img .no-logo { font-size: 3rem; color: #ffd966; }
+        .card-content { padding: 18px 20px 22px; }
+        .store-name { font-size: 1.5rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; color: #ffecb3; }
+        .badge-delivery { background: #2e7d64; color: white; font-size: 0.7rem; padding: 4px 12px; border-radius: 40px; }
+        .store-cat {
+            background: rgba(255, 200, 100, 0.2);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin: 8px 0 12px;
+            display: inline-block;
+            color: #ffd966;
+        }
+        .store-desc { font-size: 0.85rem; color: #ddd0c0; margin-bottom: 12px; }
+        .store-address { font-size: 0.8rem; background: rgba(0, 0, 0, 0.3); padding: 6px 10px; border-radius: 16px; margin-bottom: 12px; color: #ccc; }
+        .social-links { display: flex; gap: 12px; margin: 8px 0; }
+        .social-links a { font-size: 1.2rem; text-decoration: none; }
+        .whatsapp { color: #25D366; }
+        .instagram { color: #E4405F; }
+        .action-buttons { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0 5px; }
+        .btn-map, .btn-uber, .btn-store-link {
+            border: none;
+            padding: 8px 14px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+        }
+        .btn-map { background: rgba(31, 111, 235, 0.8); color: white; }
+        .btn-uber { background: rgba(0, 0, 0, 0.7); color: white; }
+        .btn-store-link { background: rgba(255, 200, 100, 0.8); color: #2c1a0a; }
+        footer {
+            background: rgba(5, 10, 20, 0.8);
+            backdrop-filter: blur(8px);
+            color: #ffdbb5;
+            padding: 28px 0;
+            text-align: center;
+            margin-top: 30px;
+            border-radius: 40px 40px 0 0;
+            border-top: 1px solid rgba(255, 200, 100, 0.3);
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            color: #ffecb3;
+            padding: 12px 24px;
+            border-radius: 50px;
+            z-index: 1200;
+            font-size: 0.9rem;
+            border: 1px solid #ffd966;
+        }
+        @media (max-width: 760px) {
+            .container { padding: 0 16px; }
+            .hero-header h1 { font-size: 2rem; }
+            .promo-text h3 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header-top">
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fas fa-newspaper"></i></div>
+            <div class="logo-text"><h1>Revista do Bairro</h1><p>EDIÇÃO DIGITAL • COMÉRCIO LOCAL</p></div>
+        </div>
+        <div class="social-contacts">
+            <a href="https://wa.me/5511999999999?text=Olá! Vi na Revista do Bairro" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+            <div class="contact-text"><i class="fas fa-phone-alt"></i> (11) 9999-8888</div>
+        </div>
+    </div>
+
+    <!-- NOVO BANNER PRINCIPAL (título da revista) -->
+    <div class="hero-header">
+        <h1>📰 Revista do Bairro</h1>
+        <p>EDIÇÃO DIGITAL • COMÉRCIO LOCAL</p>
+    </div>
+
+    <!-- CARROSSEL DE PROMOÇÕES COM LINK PARA LOJA -->
+    <div class="carousel-container" id="carouselContainer">
+        <div class="carousel-slide" id="carouselSlide"></div>
+        <button class="carousel-btn prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+        <button class="carousel-btn next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+        <div class="dots" id="dotsContainer"></div>
+    </div>
+
+    <div class="categories-bar" id="categoriesFilter"></div>
+    <div id="storesContainer" class="stores-grid"></div>
+</div>
+<footer>
+    <p><i class="fas fa-location-dot"></i> Rua do Comércio, 123 - Centro | Bairro Solidário</p>
+    <p>© 2025 Revista do Bairro - Sua conexão com o comércio local</p>
+</footer>
+
+<script>
+    // DADOS GLOBAIS
+    let stores = [];
+    let todasPromocoes = [];
+    let promocoesAtivas = [];
+    let currentCat = "Todos";
+    let currentSlide = 0;
+    let autoSlideInterval = null;
+
+    // Verifica se a promoção está ativa (dentro do período)
+    function isPromocaoAtiva(promo) {
+        const hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+        if (promo.dataFim) {
+            let dataFim = new Date(promo.dataFim);
+            dataFim.setHours(0,0,0,0);
+            if (hoje > dataFim) return false;
+        }
+        if (promo.dataInicio) {
+            let dataInicio = new Date(promo.dataInicio);
+            dataInicio.setHours(0,0,0,0);
+            if (hoje < dataInicio) return false;
+        }
+        return true;
+    }
+
+    function filtrarPromocoesAtivas() {
+        promocoesAtivas = todasPromocoes.filter(p => isPromocaoAtiva(p));
+    }
+
+    function loadData() {
+        const storedStores = localStorage.getItem("revistaBairro_stores");
+        if(storedStores) stores = JSON.parse(storedStores);
+        else {
+            stores = [
+                { id: "s1", name: "Padaria do João", category: "Alimentação", description: "Pães artesanais e cafés especiais", address: "Rua das Flores, 120", logoUrl: "https://picsum.photos/id/292/200/150", delivery: true, whatsapp: "5511999991111", instagram: "padaodojoao" },
+                { id: "s2", name: "Barbearia Moderna", category: "Serviços", description: "Corte e barba especializados", address: "Av. Principal, 345", logoUrl: "", delivery: false, whatsapp: "", instagram: "" },
+                { id: "s3", name: "Mercado Econômico", category: "Varejo", description: "Produtos frescos e ofertas diárias", address: "Rua da Matriz, 78", logoUrl: "https://picsum.photos/id/26/200/150", delivery: true, whatsapp: "5511988887777", instagram: "mercadoeco" }
+            ];
+            localStorage.setItem("revistaBairro_stores", JSON.stringify(stores));
+        }
+        const storedPromos = localStorage.getItem("revistaBairro_promocoes");
+        if(storedPromos) todasPromocoes = JSON.parse(storedPromos);
+        else {
+            const hoje = new Date();
+            const daqui15 = new Date(); daqui15.setDate(hoje.getDate() + 15);
+            const dataInicio = hoje.toISOString().split('T')[0];
+            const dataFim = daqui15.toISOString().split('T')[0];
+            todasPromocoes = [
+                { titulo: "🔥 PÃO QUENTE", descricao: "Compre 2 pães e leve 1 grátis!", logoPromo: "https://picsum.photos/id/104/100/80", linkPromo: "", storeId: "s1", dataInicio: dataInicio, dataFim: dataFim },
+                { titulo: "💈 CORTE PROMOCIONAL", descricao: "Corte + barba por R$39,90", logoPromo: "", linkPromo: "", storeId: "s2", dataInicio: dataInicio, dataFim: dataFim },
+                { titulo: "🛒 MERCADO ECONÔMICO", descricao: "10% OFF em compras acima de R$100", logoPromo: "", linkPromo: "", storeId: "s3", dataInicio: dataInicio, dataFim: dataFim }
+            ];
+            localStorage.setItem("revistaBairro_promocoes", JSON.stringify(todasPromocoes));
+        }
+        filtrarPromocoesAtivas();
+    }
+
+    // Função para obter o link direto de uma loja (URL atual + ?loja=id)
+    function getStoreDirectLink(storeId) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("loja", storeId);
+        return url.toString();
+    }
+
+    // Scroll e destaque para loja via parâmetro URL
+    function handleStoreDirectLink() {
+        const params = new URLSearchParams(window.location.search);
+        const storeId = params.get("loja");
+        if(storeId) {
+            setTimeout(() => {
+                const storeCard = document.querySelector(`.store-card[data-store-id="${storeId}"]`);
+                if(storeCard) {
+                    storeCard.classList.add("highlight-store");
+                    storeCard.scrollIntoView({ behavior: "smooth", block: "center" });
+                    setTimeout(() => storeCard.classList.remove("highlight-store"), 2000);
+                    showToast(`🔗 Redirecionado para a loja ${storeId}`);
+                } else {
+                    showToast("Loja não encontrada", 3000);
+                }
+                // Limpa o parâmetro da URL sem recarregar
+                window.history.replaceState({}, "", window.location.pathname);
+            }, 500);
+        }
+    }
+
+    function startAutoSlide() {
+        if(autoSlideInterval) clearInterval(autoSlideInterval);
+        if(promocoesAtivas.length > 1) {
+            autoSlideInterval = setInterval(() => {
+                if(promocoesAtivas.length) {
+                    currentSlide = (currentSlide + 1) % promocoesAtivas.length;
+                    renderCarousel();
+                }
+            }, 6000);
+        }
+    }
+
+    function stopAutoSlide() { if(autoSlideInterval) clearInterval(autoSlideInterval); autoSlideInterval = null; }
+
+    function renderCarousel() {
+        const slideDiv = document.getElementById("carouselSlide");
+        const dotsDiv = document.getElementById("dotsContainer");
+        if(!promocoesAtivas.length) {
+            slideDiv.innerHTML = `<div class="promo-card"><div class="promo-text"><h3>✨ Em breve novas ofertas</h3><p>Acompanhe as novidades do bairro!</p></div></div>`;
+            dotsDiv.innerHTML = "";
+            stopAutoSlide();
+            return;
+        }
+        if(currentSlide >= promocoesAtivas.length) currentSlide = 0;
+        slideDiv.innerHTML = promocoesAtivas.map(promo => {
+            const store = stores.find(s => s.id === promo.storeId);
+            const storeName = store ? store.name : "Loja parceira";
+            const storeLink = promo.storeId ? getStoreDirectLink(promo.storeId) : "#";
+            const expiryText = promo.dataFim ? `Válida até: ${new Date(promo.dataFim).toLocaleDateString('pt-BR')}` : "";
+            return `
+                <div class="promo-card">
+                    ${promo.logoPromo ? `<img src="${escapeHtml(promo.logoPromo)}" class="promo-logo" alt="logo" onerror="this.style.display='none'">` : ''}
+                    <div class="promo-text">
+                        <h3>${escapeHtml(promo.titulo)}</h3>
+                        <p>${escapeHtml(promo.descricao)}</p>
+                        ${expiryText ? `<div class="promo-expiry"><i class="far fa-calendar-alt"></i> ${expiryText}</div>` : ''}
+                    </div>
+                    ${promo.storeId ? `<button class="promo-store-btn" data-store-link="${storeLink}"><i class="fas fa-store"></i> Visitar ${escapeHtml(storeName)}</button>` : ''}
+                </div>
+            `;
+        }).join("");
+        // Adicionar eventos nos botões
+        document.querySelectorAll(".promo-store-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const link = btn.getAttribute("data-store-link");
+                if(link && link !== "#") window.location.href = link;
+                else showToast("Loja não disponível");
+            });
+        });
+        dotsDiv.innerHTML = promocoesAtivas.map((_, idx) => `<span class="dot ${idx === currentSlide ? 'active' : ''}" data-index="${idx}"></span>`).join("");
+        slideDiv.style.transform = `translateX(-${currentSlide * 100}%)`;
+        document.querySelectorAll(".dot").forEach(dot => {
+            dot.addEventListener("click", (e) => {
+                stopAutoSlide();
+                currentSlide = parseInt(dot.getAttribute("data-index"));
+                renderCarousel();
+                startAutoSlide();
+            });
+        });
+        startAutoSlide();
+    }
+
+    function nextSlide() { if(promocoesAtivas.length) { stopAutoSlide(); currentSlide = (currentSlide + 1) % promocoesAtivas.length; renderCarousel(); startAutoSlide(); } }
+    function prevSlide() { if(promocoesAtivas.length) { stopAutoSlide(); currentSlide = (currentSlide - 1 + promocoesAtivas.length) % promocoesAtivas.length; renderCarousel(); startAutoSlide(); } }
+
+    function startExpirationChecker() {
+        setInterval(() => {
+            const oldLength = promocoesAtivas.length;
+            filtrarPromocoesAtivas();
+            if(oldLength !== promocoesAtivas.length) {
+                currentSlide = 0;
+                renderCarousel();
+                showToast("📅 Uma promoção expirou e foi removida.");
+            }
+        }, 60000);
+    }
+
+    function getUniqueCategories() { return ["Todos", ...new Set(stores.map(s => s.category))]; }
+    function renderCategories() {
+        const container = document.getElementById("categoriesFilter");
+        const cats = getUniqueCategories();
+        container.innerHTML = cats.map(cat => `<button class="cat-btn ${currentCat === cat ? 'active' : ''}" data-cat="${cat}">${cat}</button>`).join("");
+        document.querySelectorAll(".cat-btn").forEach(btn => {
+            btn.addEventListener("click", () => { currentCat = btn.getAttribute("data-cat"); renderCategories(); renderStores(); });
+        });
+    }
+
+    function escapeHtml(str) { if(!str) return ""; return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m])); }
+
+    function renderStores() {
+        const container = document.getElementById("storesContainer");
+        let filtered = currentCat === "Todos" ? stores : stores.filter(s => s.category === currentCat);
+        if(!filtered.length) { container.innerHTML = `<div style="text-align:center;padding:50px;color:#ffdd99;">🛍️ Nenhuma loja encontrada.</div>`; return; }
+        container.innerHTML = filtered.map(store => `
+            <div class="store-card" data-store-id="${store.id}">
+                <div class="card-img">
+                    ${store.logoUrl ? `<img src="${escapeHtml(store.logoUrl)}" onerror="this.onerror=null;this.parentElement.innerHTML='<div class=\'no-logo\'><i class=\'fas fa-store\'></i></div>';">` : `<div class="no-logo"><i class="fas fa-store"></i></div>`}
+                </div>
+                <div class="card-content">
+                    <div class="store-name">
+                        ${escapeHtml(store.name)}
+                        ${store.delivery ? `<span class="badge-delivery"><i class="fas fa-motorcycle"></i> Delivery</span>` : ''}
+                    </div>
+                    <span class="store-cat">${escapeHtml(store.category)}</span>
+                    <div class="store-desc">${escapeHtml(store.description) || "Venha conferir!"}</div>
+                    <div class="store-address"><i class="fas fa-map-pin"></i> ${escapeHtml(store.address)}</div>
+                    <div class="social-links">
+                        ${store.whatsapp ? `<a href="https://wa.me/${store.whatsapp.replace(/\D/g,'')}?text=Olá! Vi na Revista do Bairro" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>` : ''}
+                        ${store.instagram ? `<a href="https://instagram.com/${store.instagram.replace('@','')}" target="_blank" class="instagram"><i class="fab fa-instagram"></i> Instagram</a>` : ''}
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-map" data-addr="${escapeHtml(store.address)}"><i class="fas fa-map-marked-alt"></i> Rotas</button>
+                        <button class="btn-uber" data-addr="${escapeHtml(store.address)}"><i class="fab fa-uber"></i> Uber</button>
+                        <button class="btn-store-link" data-link="${getStoreDirectLink(store.id)}"><i class="fas fa-link"></i> Link da loja</button>
+                    </div>
+                </div>
+            </div>
+        `).join("");
+        document.querySelectorAll(".btn-map").forEach(btn => btn.addEventListener("click", () => { let addr = btn.getAttribute("data-addr"); if(addr) window.open(`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addr)}`); }));
+        document.querySelectorAll(".btn-uber").forEach(btn => btn.addEventListener("click", () => { let addr = btn.getAttribute("data-addr"); if(addr) window.open(`https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${encodeURIComponent(addr)}`); }));
+        document.querySelectorAll(".btn-store-link").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const link = btn.getAttribute("data-link");
+                navigator.clipboard.writeText(link).then(() => showToast("🔗 Link da loja copiado!"));
+                showToast("Link copiado para área de transferência");
+            });
+        });
+    }
+
+    function showToast(msg, time = 2500) { let t = document.createElement("div"); t.className="toast-msg"; t.innerText=msg; document.body.appendChild(t); setTimeout(()=>t.remove(), time); }
+
+    window.addEventListener("storage", (e) => {
+        if(e.key === "revistaBairro_stores") { stores = JSON.parse(e.newValue); renderCategories(); renderStores(); }
+        if(e.key === "revistaBairro_promocoes") { 
+            todasPromocoes = JSON.parse(e.newValue);
+            filtrarPromocoesAtivas();
+            currentSlide = 0;
+            renderCarousel();
+        }
+    });
+
+    function init() {
+        loadData();
+        renderCarousel();
+        renderCategories();
+        renderStores();
+        document.getElementById("prevBtn").addEventListener("click", prevSlide);
+        document.getElementById("nextBtn").addEventListener("click", nextSlide);
+        startExpirationChecker();
+        handleStoreDirectLink();
+    }
+    init();
+</script>
+</body>
+</html>
